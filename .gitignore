@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+*.env.local
+backend/.env
+frontend/.env
+
+# Local Databases (recreated & seeded automatically on startup)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+node_modules/
+*.tsbuildinfo
+npm-debug.log*
+
+# ML generated binary artifacts (auto-retrained on startup)
+ml/saved_models/*.joblib
+
+# Private uploaded verification docs & user-uploaded temp files
+backend/uploads/documents/*
+!backend/uploads/documents/.gitkeep
+backend/uploads/food_images/*
+!backend/uploads/food_images/demo_*.jpg
+backend/uploads/confirmations/*
+!backend/uploads/confirmations/demo_*.jpg
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

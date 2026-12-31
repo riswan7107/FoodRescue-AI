@@ -1,0 +1,19 @@
+{
+  "name": "FoodRescue AI — Tamil Nadu",
+  "short_name": "FoodRescue AI",
+  "description": "AI-powered surplus food rescue, quality screening, and verified organisation connection across all 38 districts of Tamil Nadu.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8FAFC",
+  "theme_color": "#16A34A",
+  "categories": ["food", "social", "utilities"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
