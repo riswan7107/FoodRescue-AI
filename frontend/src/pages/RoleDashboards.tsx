@@ -38,12 +38,22 @@ export const RegisterOrgPage: React.FC = () => {
 
   if (!user) {
     return (
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-12 text-center space-y-3 max-w-lg mx-auto">
+      <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-card p-8 sm:p-10 text-center space-y-4 max-w-lg mx-auto">
         <Building2 className="w-10 h-10 text-[#16A34A] mx-auto" />
-        <h1 className="text-xl font-bold">Sign in to Register Your Organisation</h1>
-        <Link to="/login" className="inline-block px-5 py-2.5 rounded-xl bg-[#16A34A] text-white text-sm font-semibold">
-          Log In
-        </Link>
+        <h1 className="text-xl font-bold text-[#172B24]">Sign in to Register Your Organisation</h1>
+        <p className="text-xs text-[#64748B] leading-relaxed">
+          1. Log in with the demo organisation account (<code>org@foodrescue.local</code> / <code>Org@123</code>) or create your own account.<br />
+          2. Return to this page to submit your organisation details, district, and food acceptance preferences.<br />
+          3. An administrator verifies the record before assigning a Verified badge.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3 pt-1">
+          <Link to="/login" className="px-5 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold">
+            Log In
+          </Link>
+          <Link to="/signup" className="px-5 py-2.5 rounded-xl border border-[#E2E8F0] hover:bg-slate-50 text-[#172B24] text-sm font-semibold">
+            Create New Account
+          </Link>
+        </div>
       </div>
     );
   }

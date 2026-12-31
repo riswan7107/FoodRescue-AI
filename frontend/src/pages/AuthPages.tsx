@@ -4,6 +4,13 @@ import { Leaf, Loader2, ShieldCheck, Info } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { apiRequest } from '../services/api';
 
+const FALLBACK_DEMOS = [
+  { role: 'admin', email: 'admin@foodrescue.local', password: 'Admin@123', label: 'Administrator' },
+  { role: 'organisation', email: 'org@foodrescue.local', password: 'Org@123', label: 'Receiving Organisation' },
+  { role: 'donor', email: 'donor@foodrescue.local', password: 'Donor@123', label: 'Food Donor (Chennai)' },
+  { role: 'volunteer', email: 'volunteer@foodrescue.local', password: 'Volunteer@123', label: 'Volunteer / Delivery' },
+];
+
 export const LoginPage: React.FC = () => {
   const { login, t } = useApp();
   const navigate = useNavigate();
@@ -11,10 +18,14 @@ export const LoginPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [demos, setDemos] = useState<any[]>([]);
+  const [demos, setDemos] = useState<any[]>(FALLBACK_DEMOS);
 
   useEffect(() => {
-    apiRequest('/api/auth/demo-accounts').then((d) => setDemos(d.accounts || [])).catch(() => {});
+    apiRequest('/api/auth/demo-accounts')
+      .then((d) => {
+        if (d.accounts?.length) setDemos(d.accounts);
+      })
+      .catch(() => {});
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -94,7 +105,7 @@ export const LoginPage: React.FC = () => {
             <Info className="w-4 h-4" />
             Demonstration Accounts (Local Evaluation)
           </div>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {demos.map((a) => (
               <button
                 key={a.role}
@@ -107,6 +118,7 @@ export const LoginPage: React.FC = () => {
               >
                 <div className="text-xs font-bold text-[#172B24] capitalize">{a.role}</div>
                 <div className="text-[10px] text-[#64748B] truncate">{a.email}</div>
+                <div className="text-[10px] font-mono text-[#2563EB] mt-0.5">Pass: {a.password}</div>
               </button>
             ))}
           </div>
